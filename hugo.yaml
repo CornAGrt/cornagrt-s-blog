@@ -5,3 +5,10 @@ theme: jijian
 defaultContentLanguage: zh-cn
 timeZone: "Asia/Shanghai"
 hasCJKLanguage: true
+params:
+  font:
+    global-font-size: "16px"
+    code-font-size: "14px"
+    font-family: Inter, sans-serif
+    code-font-family: monospace
+    font_link: "https://rsms.me/inter/inter.css"
