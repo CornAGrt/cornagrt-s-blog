@@ -4,4 +4,8 @@ compatibility_date = "2026-12-19"
 directory = "./public"
 [vars]
 HUGO_VERSION = "v0.172.3"
+<<<<<<< HEAD
 # ...
+=======
+# ...
+>>>>>>> 07babe3 (更新文章)
