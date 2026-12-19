@@ -1,0 +1,14 @@
+<article class="pan-qr-item">
+  <div class="pan-qr-frame">
+    <div class="pan-qr-code" data-qr-url="{{ .url }}" role="img" aria-label="{{ .provider }}下载二维码"></div>
+    <span class="pan-qr-logo" aria-hidden="true">{{ .icon }}</span>
+  </div>
+  <div class="pan-qr-provider">{{ .provider }}</div>
+  <div class="pan-qr-actions">
+    {{- with .pwd }}
+    <button type="button" class="pan-pwd" data-copy="{{ . }}" title="点击复制提取码">提取码&nbsp;<code>{{ . }}</code></button>
+    {{- end }}
+  </div>
+  {{- with .note }}<div class="pan-note">{{ . }}</div>{{ end }}
+  <noscript><a class="pan-qr-noscript" href="{{ .url }}" target="_blank" rel="noopener noreferrer nofollow">启用 JavaScript 后显示二维码，或点击打开网盘</a></noscript>
+</article>

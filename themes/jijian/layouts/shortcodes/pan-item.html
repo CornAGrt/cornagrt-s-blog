@@ -1,0 +1,51 @@
+{{- /* pan-item：网盘短代码子项。展示模式统一读取文章 Front Matter 的 panDisplay。 */ -}}
+{{- .Page.Store.Set "loadPan" true -}}
+{{- $url := .Get "url" -}}
+{{- if not $url -}}
+  {{- warnf "[pan] missing required param 'url': %s" .Position -}}
+{{- else -}}
+  {{- $pwd := .Get "pwd" | default (.Get "code") | default "" -}}
+  {{- $note := .Get "note" | default "" -}}
+  {{- $provider := .Get "provider" | default "" -}}
+  {{- $name := .Get "name" | default "" -}}
+  {{- $info := partial "pan-info.html" (dict "url" $url "provider" $provider) -}}
+  {{- $display := lower (.Page.Params.panDisplay | default "qr") -}}
+  {{- $useLinks := eq $display "link" -}}
+
+  {{- if .Parent -}}
+    {{- if $useLinks -}}
+      <div class="pan-panel" id="pan-p-{{ .Parent.Ordinal }}-{{ .Ordinal }}" data-provider="{{ $info.name }}" hidden>
+        <span class="pan-tab-src" hidden aria-hidden="true">{{ $info.icon }}</span>
+        {{- partial "pan-actions.html" (dict "url" $url "pwd" $pwd "note" $note) -}}
+      </div>
+    {{- else -}}
+      {{- partial "pan-qr-item.html" (dict "url" $url "pwd" $pwd "note" $note "provider" $info.name "icon" $info.icon) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if $useLinks -}}
+      {{- $idx := .Page.Store.Get "panSingleIdx" | default 0 -}}
+      {{- .Page.Store.Set "panSingleIdx" (add $idx 1) -}}
+      <div class="pan-card pan-card--tabs">
+        {{- with $name }}<div class="pan-head"><span class="pan-name">{{ . }}</span></div>{{ end -}}
+        <div class="pan-tabs" role="tablist" aria-label="网盘下载"></div>
+        <div class="pan-panels">
+          <div class="pan-panel" id="pan-s-{{ $idx }}" data-provider="{{ $info.name }}" hidden>
+            <span class="pan-tab-src" hidden aria-hidden="true">{{ $info.icon }}</span>
+            {{- partial "pan-actions.html" (dict "url" $url "pwd" $pwd "note" $note) -}}
+          </div>
+        </div>
+      </div>
+      {{- if not (.Page.Store.Get "panNoscript") -}}
+        {{- .Page.Store.Set "panNoscript" true -}}
+        <noscript><style>.pan-panel[hidden]{display:block !important}</style></noscript>
+      {{- end -}}
+    {{- else -}}
+      <div class="pan-card pan-card--qr">
+        {{- with $name }}<div class="pan-head"><span class="pan-name">{{ . }}</span></div>{{ end -}}
+        <div class="pan-qr-grid">
+          {{- partial "pan-qr-item.html" (dict "url" $url "pwd" $pwd "note" $note "provider" $info.name "icon" $info.icon) -}}
+        </div>
+      </div>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
