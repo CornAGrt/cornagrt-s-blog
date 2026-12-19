@@ -3,7 +3,7 @@ compatibility_date = "2026-12-19"
 [assets]
 directory = "./public"
 [vars]
-HUGO_VERSION = "v0.172.3"
+HUGO_VERSION = "0.172.3"
 <<<<<<< HEAD
 # ...
 =======
