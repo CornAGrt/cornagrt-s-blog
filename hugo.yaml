@@ -1,0 +1,7 @@
+baseURL: https://cornagrt.top/
+locale: zh-cn
+title: 玉米的博客
+theme: jijian
+defaultContentLanguage: zh-cn
+timeZone: "Asia/Shanghai"
+hasCJKLanguage: true
